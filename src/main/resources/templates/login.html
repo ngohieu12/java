@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg border-0" style="width: 90%; max-width: 900px;">
+        <div class="card-body p-0">
+            <div class="row g-0">
+                <!-- Login Form -->
+                <div class="col-md-6 p-5">
+                    <h1 class="h3 mb-4 fw-bold text-dark">Đăng Nhập</h1>
+
+                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                        Tên đăng nhập hoặc mật khẩu không đúng!
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                        Bạn đã đăng xuất thành công!
+                    </div>
+                    <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
+                    <div th:if="${info}" class="alert alert-success" role="alert" th:text="${info}"></div>
+
+                    <form method="post" th:action="@{/auth/login}">
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-medium text-secondary">Tên Đăng Nhập</label>
+                            <input type="text" class="form-control" id="username" name="username" required placeholder="Nhập tên đăng nhập">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-medium text-secondary">Mật Khẩu</label>
+                            <input type="password" class="form-control" id="password" name="password" required placeholder="Nhập mật khẩu">
+                        </div>
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Đăng Nhập</button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted">Chưa có tài khoản?</span>
+                        <a th:href="@{/auth/register}" class="text-primary fw-semibold text-decoration-none">Đăng ký ngay</a>
+                    </div>
+                </div>
+
+                <!-- Image Section -->
+                <div class="col-md-6 d-flex justify-content-center align-items-center text-center p-5 login-image-section">
+                    <div>
+                        <h2 class="h3 text-white mb-3">Chào Mừng!</h2>
+                        <p class="text-white-50">Vui lòng đăng nhập để truy cập vào hệ thống của chúng tôi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

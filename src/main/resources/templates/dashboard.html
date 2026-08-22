@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container-fluid px-4">
+            <span class="navbar-brand mb-0 h4">Dashboard</span>
+            <div class="d-flex align-items-center gap-3" sec:authorize="isAuthenticated()">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center fw-bold text-white" style="width: 40px; height: 40px;">
+                        <span th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}"></span>
+                    </div>
+                    <div class="text-white d-none d-md-block">
+                        <div class="fw-semibold small" th:text="${user.fullName}"></div>
+                        <div class="small opacity-75" th:text="${#authentication.name}"></div>
+                    </div>
+                </div>
+                <form th:action="@{/auth/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Đăng Xuất</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container py-5">
+        <!-- Welcome Card -->
+        <div class="card shadow-sm border-0 mb-4" sec:authorize="isAuthenticated()">
+            <div class="card-body text-center py-5">
+                <h2 class="h3 fw-bold text-dark mb-3" th:text="'Chào mừng, ' + ${user.fullName} + '!'"></h2>
+                <p class="text-secondary">Bạn đã đăng nhập thành công vào hệ thống.</p>
+            </div>
+        </div>
+
+        <!-- User Info Card -->
+        <div class="card shadow-sm border-0" sec:authorize="isAuthenticated()">
+            <div class="card-header bg-white border-bottom border-primary border-2">
+                <h3 class="h5 fw-bold text-dark mb-0">Thông Tin Tài Khoản</h3>
+            </div>
+            <div class="card-body p-0">
+                <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                    <span class="fw-semibold text-secondary">Tên Đăng Nhập:</span>
+                    <span class="text-dark" th:text="${#authentication.name}"></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                    <span class="fw-semibold text-secondary">Họ và Tên:</span>
+                    <span class="text-dark" th:text="${user.fullName}"></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+                    <span class="fw-semibold text-secondary">Email:</span>
+                    <span class="text-dark" th:text="${user.email}"></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center px-4 py-3">
+                    <span class="fw-semibold text-secondary">ID:</span>
+                    <span class="text-dark" th:text="${user.id}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
