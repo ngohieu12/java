@@ -1,10 +1,9 @@
 // ============================================
-// Bootstrap Config (phải đặt TRƯỚC khi import)
+// Bootstrap Config
 // ============================================
 
-$primary: #667eea;
-$secondary: #764ba2;
-$font-family-sans-serif: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-// Import Bootstrap
-@import "bootstrap/scss/bootstrap";
+@use "bootstrap/scss/bootstrap" with (
+  $primary: #667eea,
+  $secondary: #764ba2,
+  $font-family-sans-serif: ('Segoe UI', Tahoma, Geneva, Verdana, sans-serif)
+);
