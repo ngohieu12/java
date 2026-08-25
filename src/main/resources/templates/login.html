@@ -26,7 +26,7 @@
                             <label for="username" class="form-label fw-medium text-secondary">Tên Đăng Nhập</label>
                             <input type="text" class="form-control" id="username"
                                    th:field="*{username}"
-                                   maxlength="50" autocomplete="username"
+                                   autocomplete="username"
                                    placeholder="Nhập tên đăng nhập" autofocus
                                    th:errorclass="is-invalid">
                             <div class="invalid-feedback" th:errors="*{username}"></div>
@@ -36,7 +36,7 @@
                             <label for="password" class="form-label fw-medium text-secondary">Mật Khẩu</label>
                             <input type="password" class="form-control" id="password"
                                    th:field="*{password}"
-                                   maxlength="100" autocomplete="current-password"
+                                   autocomplete="current-password"
                                    placeholder="Nhập mật khẩu"
                                    th:errorclass="is-invalid">
                             <div class="invalid-feedback" th:errors="*{password}"></div>

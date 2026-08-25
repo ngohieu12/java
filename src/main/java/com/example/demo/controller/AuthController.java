@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.request.LoginRequest;
+import com.example.demo.request.RegisterRequest;
 import com.example.demo.entity.User;
 import com.example.demo.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -76,33 +77,42 @@ public class AuthController {
     }
 
     @GetMapping("/register")
-    public String registerPage() {
+    public String registerPage(Model model) {
+        model.addAttribute("registerRequest", new RegisterRequest());
         return "register";
     }
 
     @PostMapping("/register")
-    public String register(@RequestParam String username,
-                           @RequestParam String password,
-                           @RequestParam String confirmPassword,
-                           @RequestParam String email,
-                           @RequestParam String fullName,
+    public String register(@Valid @ModelAttribute("registerRequest") RegisterRequest registerRequest,
+                           BindingResult result,
                            Model model) {
-        if (!password.equals(confirmPassword)) {
-            model.addAttribute("error", "Mật khẩu không trùng khớp!");
-            return "register";
+        
+        // Custom cross-field validation for password confirmation
+        if (!registerRequest.getPassword().equals(registerRequest.getConfirmPassword())) {
+            result.rejectValue("confirmPassword", "error.confirmPassword", "Mật khẩu xác nhận không trùng khớp!");
+        }
+        
+        // Business logic validation
+        if (userService.isUserExists(registerRequest.getUsername())) {
+            result.rejectValue("username", "error.username", "Tên đăng nhập đã tồn tại!");
         }
 
-        if (userService.isUserExists(username)) {
-            model.addAttribute("error", "Tên đăng nhập đã tồn tại!");
-            return "register";
+        if (userService.isEmailExists(registerRequest.getEmail())) {
+            result.rejectValue("email", "error.email", "Email đã tồn tại!");
         }
 
-        if (userService.isEmailExists(email)) {
-            model.addAttribute("error", "Email đã tồn tại!");
-            return "register";
+        if (result.hasErrors()) {
+            return "register"; // Returns to form with errors
         }
-
-        userService.saveUser(new User(username, passwordEncoder.encode(password), email, fullName));
+        
+        // Save user
+        userService.saveUser(new User(
+            registerRequest.getUsername(), 
+            passwordEncoder.encode(registerRequest.getPassword()), 
+            registerRequest.getEmail(), 
+            registerRequest.getFullName()
+        ));
+        
         model.addAttribute("success", "Đăng ký thành công! Vui lòng đăng nhập.");
         model.addAttribute("loginRequest", new LoginRequest());
         return "login";
