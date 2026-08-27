@@ -1,5 +1,15 @@
 # Backend
 
+## Tập lệnh maven
+| Lệnh         | Ý nghĩa                                | Maven                    |
+| ------------ | -------------------------------------- | ------------------------ |
+| `mvn`        | Maven cài trên máy                     | Dùng version hệ thống    |
+| `mvnw`       | Maven Wrapper                          | Dùng version của project |
+| `./mvnw`     | Chạy `mvnw` trong thư mục hiện tại     | Wrapper                  |
+| `mvnw.cmd`   | Wrapper cho Windows CMD                | Wrapper                  |
+| `.\mvnw.cmd` | Wrapper cho Windows PowerShell         | Wrapper                  |
+
+
 ## Build and run
 ./mvnw clean package
 
